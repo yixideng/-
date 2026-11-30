@@ -370,8 +370,8 @@ class TestReflow611612(unittest.TestCase):
         self.assertTrue(g["བརྟགས་ཏེ་དགག་པ"][2])                       # 6.13：观察……而破｜于彼观察而遮（遮／破两可）
         self.assertIn("观察而遮", g["བརྟགས་ཏེ་དགག་པ"][0])
         self.assertNotIn("གལ་ཏེ", {k for k, v in g.items() if v[0].startswith("倘若")})   # 校正版「倘若」0 次
-        self.assertTrue(g["འཛིན་སྟངས"][0].startswith("行相（执取相）"))     # 6.13 用户裁定·取代「执取方式」
-        self.assertFalse(g["འཛིན་སྟངས"][2])
+        self.assertIn("行相（执取相）", g["འཛིན་སྟངས"][0])     # 6.13 用户裁定「行相」；7.2 用户改看语境（行相｜执取方式）
+        self.assertTrue(g["འཛིན་སྟངས"][2])
 
 
 class TestFullwidthInParallels(unittest.TestCase):
