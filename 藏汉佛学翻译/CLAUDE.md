@@ -204,7 +204,7 @@ python3 pipeline/reflow.py review/gzhanstong_<段>_<题>_parallel.txt \
 3. **后台翻译**：`python3 agent/translator.py --file <待译> --out data/raw/source_texts/译文_品X_<段>_<题>.md --model claude-opus-5-5`（Bash `run_in_background`，勿用 `&`）。
 4. **交付**：把定稿正文（`## 校勘` 之前）**藏汉对照原样贴出**＋`SendUserFile` 发文件；附「质检」（逐条判报警：错配／已落地／按语境）与「请你重点看」（译名·讹字·句读·教证出处·科判，按段列）。直译稿不发。
 5. **逐句问答**：用户常问某词／某句的语法拆分与法义。拆到格助词与结构；**无书证不说「固定说法」**，拿不准明说；查四典（`tools.lookup_dict`）与历代校正版用例（`review/*_parallel.txt`）佐证。问答中定下或待定的事项，**随时记入 `docs/待回流_<段>.md`**（会话长、上下文会压缩，且容器重置丢 `data/raw/`）。
-6. **回流**（用户说「回流校正版」）：建 `review/gzhanstong_<段>_<题>_parallel.txt` → `reflow.py --draft …` → ⚑／⚠ 项列出问用户 → 术语入库（出处写「用户裁定／校订本」）→ `audit_glossary.py --check-src` → 法义纪要／句法／文风（先并后立）→ `audit_notes.py` → 写 `review/*_校订本.md`（含问答裁定）→ `docs/tm_index.md` → `unittest` → 提交并推 main（推前 `pull --no-rebase`）→ 问 ⚑ 项以哪个为准。
+6. **回流**（用户说「回流校正版」）：先把校正版藏文长行与待译原文逐句比对查缺漏；**根颂以根颂底本 `data/raw/parallel/sample2_zhongguan.txt` 判定**（收在其中者即本论根颂，含 7 音节引《庄严》等他论之偈，入平行文；不在其中的藏文引文与汉文教证入校订本·8.5 曾误判）；建 `review/gzhanstong_<段>_<题>_parallel.txt` → `reflow.py --draft …` → ⚑／⚠ 项列出问用户 → 术语入库（出处写「用户裁定／校订本」）→ `audit_glossary.py --check-src` → 法义纪要／句法／文风（先并后立）→ `audit_notes.py` → 写 `review/*_校订本.md`（含问答裁定）→ `docs/tm_index.md` → `unittest` → 提交并推 main（推前 `pull --no-rebase`）→ 问 ⚑ 项以哪个为准。
 7. **并行会话**：本论回流与下一品翻译可能分在两个会话，都推 main。改共享文件（`glossary/glossary.tsv`、`notes/`、`docs/tm_index.md`）前先 pull；合并冲突时两边条目都保留，再按用户裁定去重。
 
 ## 改动流水线后（自检）
